@@ -83,3 +83,8 @@ setDynamicVH()
 
 window.addEventListener('resize', setDynamicVH)
 window.addEventListener('orientationchange', setDynamicVH)
+
+// To prevent "Page entered Back-Forward Cache" issues
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) window.location.reload()
+})
